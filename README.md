@@ -1,6 +1,6 @@
 # Nixon Paul — Portfolio
 
-Dark, premium, scrolly-telling personal portfolio built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
+personal portfolio built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 
 ## Quick start
 
@@ -8,11 +8,8 @@ Dark, premium, scrolly-telling personal portfolio built with **Next.js**, **Type
 cd ~/portfolio
 npm install
 npm run dev
-```
 
-Open [http://localhost:3000](http://localhost:3000).
 
-```bash
 npm run build   # production build
 npm start       # serve production build
 ```
@@ -67,6 +64,3 @@ All copy lives under `src/content/`:
 - Framer Motion (respects `prefers-reduced-motion`)
 - Lucide icons
 
-## Deploy
-
-Push to GitHub and import on [Vercel](https://vercel.com). No backend required.
