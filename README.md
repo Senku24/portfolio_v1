@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nixon Paul — Portfolio
 
-## Getting Started
+Dark, premium, scrolly-telling personal portfolio built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 
-First, run the development server:
+## Quick start
 
 ```bash
+cd ~/portfolio
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm start       # serve production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Edit content (no redesign needed)
 
-## Learn More
+All copy lives under `src/content/`:
 
-To learn more about Next.js, take a look at the following resources:
+| File | What to edit |
+|------|----------------|
+| `profile.ts` | Name, tagline, about, education |
+| `skills.ts` | Full-stack skill groups |
+| `experience.ts` | **1** work entry (replace placeholder) |
+| `certifications.ts` | **1** certification (replace placeholder) |
+| `projects.ts` | **Append** project objects; set `featured: true` for hero cards |
+| `caseStudies.ts` | Deep dives linked by `projectId` |
+| `timeline.ts` | Journey events |
+| `writing.ts` | Articles / notes (empty = “coming soon”) |
+| `social.ts` | Email, GitHub, LinkedIn, resume link |
+| `site.ts` | Nav, SEO title, site URL, footer line |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Add a project
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```ts
+// src/content/projects.ts
+{
+  id: "my-app",
+  name: "My App",
+  summary: "…",
+  problem: "…",
+  solution: "…",
+  stack: ["Next.js", "…"],
+  features: ["…"],
+  links: { live: "https://…", github: "https://…" },
+  featured: true, // or false for secondary grid
+},
+```
 
-## Deploy on Vercel
+### Before you go live
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Replace `YOUR_EMAIL@example.com` and social URLs in `social.ts`
+2. Set `siteConfig.url` in `site.ts` to your domain
+3. Drop a real PDF at `public/resume.pdf` (resume buttons point there)
+4. Replace work / certification / project placeholders
+5. Optional: add `public/og-image.png` (1200×630)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Stack
+
+- Next.js App Router
+- TypeScript
+- Tailwind CSS v4
+- Framer Motion (respects `prefers-reduced-motion`)
+- Lucide icons
+
+## Deploy
+
+Push to GitHub and import on [Vercel](https://vercel.com). No backend required.
